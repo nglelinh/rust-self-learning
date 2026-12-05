@@ -353,7 +353,7 @@ struct PacketC {
 
 #### Step 1: Hand-Computing the `#[repr(C)]` Layout (Strict Declaration Order)
 
-The C ABI places each field at the next offset that is a multiple of its alignment, then pads the total struct size to a multiple of the struct's maximum alignment ($\max(1, 8, 2) = 8$):
+The C ABI places each field at the next offset that is a multiple of its alignment, then pads the total struct size to a multiple of the struct's maximum alignment ($$\max(1, 8, 2) = 8$$):
 
 | Field | Size (bytes) | Alignment | Offset calculation | Byte range occupied |
 | :--- | :---: | :---: | :--- | :--- |

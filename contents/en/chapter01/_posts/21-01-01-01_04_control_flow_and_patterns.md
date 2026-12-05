@@ -316,8 +316,7 @@ fn classify(pair: (i32, Option<i32>)) -> &'static str {
 | :--- | :--- | :--- | :--- | :--- |
 | `(0, Some(10))` | Binds `x=0, y=10`; guard `0+10==10` is **True** | (skipped) | (skipped) | `"sums to 10"` |
 | `(0, Some(3))` | Binds `x=0, y=3`; guard `0+3==10` is **False** | Matches `0` & `Some(3)` -> **True** | (skipped) | `"x is zero"` |
-| `(-4, None)` | Pattern mismatch (`None` $$
-eq$$ `Some`) | Pattern mismatch | Binds `x=-4 < 0` -> **True** | `"neg & none"` |
+| `(-4, None)` | Pattern mismatch (`None` $$\neq$$ `Some`) | Pattern mismatch | Binds `x=-4 < 0` -> **True** | `"neg & none"` |
 
 *Watch the semicolon:* Adding a `;` right after the closing `}` of `match` turns the expression into a **statement** returning the unit type `()`—which immediately triggers a compile-time return-type mismatch against `&'static str`.
 

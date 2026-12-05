@@ -23,7 +23,7 @@ Bài học này trang bị cho bạn bản đồ đầy đủ các kiểu dữ l
 1. **Kích thước tường minh theo bit (`i8`..`i128`, `u8`..`u128`, `usize`):** Khác với `int`/`long` trong C có kích thước thay đổi tùy hệ điều hành, `i32` trong Rust **luôn** chiếm đúng 4 byte ở mọi máy tính; riêng `usize`/`isize` bằng đúng kích thước con trỏ (8 byte trên CPU 64-bit) dùng để đánh chỉ số mảng.
 2. **Không ép kiểu ngầm định (No Implicit Coercion):** Bạn không thể cộng trực tiếp một `i32` với một `i64` hay `f64` mà không chuyển đổi rõ ràng — loại bỏ hoàn toàn các lỗi mất độ chính xác lặng lẽ.
 3. **An toàn tràn số tường minh:** Thay vì để tràn số trở thành *undefined behavior*, Rust kiểm tra và `panic` ở chế độ `debug`, và cung cấp hẳn ba họ phương thức biểu đạt rõ ý đồ: `checked_add` (trả `Option`), `saturating_add` (kẹp trần), và `wrapping_add` (quay vòng modulo $$2^N$$).
-4. **Chuyển đổi không mất mát (`From`/`Into`) vs. Có thể thất bại (`TryFrom`) vs. Cắt bit (`as`):** Rust khuyến khích dùng `From` khi luôn an toàn (như `u8` $$	o$$ `u32`), `TryFrom` khi có nguy cơ vượt biên (như `i64` $$	o$$ `u8`), và hạn chế tối đa toán tử `as` vì `as` âm thầm cắt cụt bit.
+4. **Chuyển đổi không mất mát (`From`/`Into`) vs. Có thể thất bại (`TryFrom`) vs. Cắt bit (`as`):** Rust khuyến khích dùng `From` khi luôn an toàn (như `u8` $$\to$$ `u32`), `TryFrom` khi có nguy cơ vượt biên (như `i64` $$\to$$ `u8`), và hạn chế tối đa toán tử `as` vì `as` âm thầm cắt cụt bit.
 
 ---
 

@@ -150,28 +150,28 @@ Why does a Rust GPU-accelerated editor like Zed feel noticeably snappier than an
 
 #### Step 1: Computing the Hard Frame Deadline
 
-A modern ProMotion / high-refresh display runs at $f = 120\text{ Hz}$ (standard displays run at $60\text{ Hz}$):
+A modern ProMotion / high-refresh display runs at $$f = 120\text{ Hz}$$ (standard displays run at $$60\text{ Hz}$$):
 $$T_{60\text{ Hz}} = \frac{1000\text{ ms}}{60} \approx 16.67\text{ ms/frame}, \qquad T_{120\text{ Hz}} = \frac{1000\text{ ms}}{120} \approx 8.33\text{ ms/frame}.$$
-If your UI pipeline takes $9.0\text{ ms}$ on a 120 Hz monitor, you **miss** the 8.33 ms VSync window and the OS holds the previous frame until $16.67\text{ ms}$—your effective frame rate instantly drops in half from 120 FPS to 60 FPS!
+If your UI pipeline takes $$9.0\text{ ms}$$ on a 120 Hz monitor, you **miss** the 8.33 ms VSync window and the OS holds the previous frame until $$16.67\text{ ms}$$—your effective frame rate instantly drops in half from 120 FPS to 60 FPS!
 
 #### Step 2: Comparing Per-Frame Cost on a 2,000-Item Scrollable List
 
-Imagine scrolling rapidly through a chat history or file tree with 80 visible rows, each containing an avatar, sender name, timestamp, and wrapped message (roughly $80 \times 5 = 400$ visual primitives: backgrounds, borders, and text runs).
+Imagine scrolling rapidly through a chat history or file tree with 80 visible rows, each containing an avatar, sender name, timestamp, and wrapped message (roughly $$80 \times 5 = 400$$ visual primitives: backgrounds, borders, and text runs).
 
 | Pipeline Stage | Typical Electron / WebView Frame | Native GPU-Batched Rust (GPUI) Frame |
 | :--- | :---: | :---: |
-| Event dispatch + JS/GC or Rust state update | $1.5\text{ ms}$ (plus $4$–$12\text{ ms}$ GC pause spikes) | $0.15\text{ ms}$ (zero GC pauses) |
-| Style cascade & layout (CSS vs. Taffy Flexbox) | $2.8\text{ ms}$ (DOM style recalc + reflow) | $0.45\text{ ms}$ (contiguous arena, 2-pass flex) |
-| Paint / command generation | $2.2\text{ ms}$ (display list + layer tree) | $0.40\text{ ms}$ (emit 400 quad/glyph descriptors) |
-| GPU draw calls & compositing | $1.6\text{ ms}$ (IPC to GPU process + tiles) | $0.50\text{ ms}$ (instanced quads + glyph atlas) |
-| **Total frame time (typical)** | **$8.1\text{ ms}$** (borderline at 120 Hz; drops frames on GC) | **$1.50\text{ ms}$** ($6.83\text{ ms}$ headroom to spare!) |
+| Event dispatch + JS/GC or Rust state update | $$1.5\text{ ms}$$ (plus $4$–$$12\text{ ms}$$ GC pause spikes) | $$0.15\text{ ms}$$ (zero GC pauses) |
+| Style cascade & layout (CSS vs. Taffy Flexbox) | $$2.8\text{ ms}$$ (DOM style recalc + reflow) | $$0.45\text{ ms}$$ (contiguous arena, 2-pass flex) |
+| Paint / command generation | $$2.2\text{ ms}$$ (display list + layer tree) | $$0.40\text{ ms}$$ (emit 400 quad/glyph descriptors) |
+| GPU draw calls & compositing | $$1.6\text{ ms}$$ (IPC to GPU process + tiles) | $$0.50\text{ ms}$$ (instanced quads + glyph atlas) |
+| **Total frame time (typical)** | **$$8.1\text{ ms}$$** (borderline at 120 Hz; drops frames on GC) | **$$1.50\text{ ms}$$** ($$6.83\text{ ms}$$ headroom to spare!) |
 
 #### Step 3: Checking Memory Footprint for the Exact Same Window
 
-- **Electron baseline**: Chromium renderer process ($\approx 140\text{ MB}$) + GPU process ($\approx 70\text{ MB}$) + Node/V8 heap ($\approx 90\text{ MB}$) $\approx \mathbf{300\text{ MB}}$ before your app loads a single message.
-- **Native Rust GPU app**: Compiled binary ($\approx 8\text{ MB}$) + glyph atlas texture ($2048 \times 2048 \times 4\text{ B} = 16\text{ MB}$) + app state ($\approx 4\text{ MB}$) $\approx \mathbf{28\text{ MB}}$.
+- **Electron baseline**: Chromium renderer process ($$\approx 140\text{ MB}$$) + GPU process ($$\approx 70\text{ MB}$$) + Node/V8 heap ($$\approx 90\text{ MB}$$) $$\approx \mathbf{300\text{ MB}}$$ before your app loads a single message.
+- **Native Rust GPU app**: Compiled binary ($$\approx 8\text{ MB}$$) + glyph atlas texture ($$2048 \times 2048 \times 4\text{ B} = 16\text{ MB}$$) + app state ($$\approx 4\text{ MB}$$) $$\approx \mathbf{28\text{ MB}}$$.
 
-That $10\times$ reduction in memory and $5\times$ reduction in frame time is not magic—it is the direct consequence of eliminating the browser runtime, garbage collector, and multi-process IPC from the render loop.
+That $$10\times$$ reduction in memory and $$5\times$$ reduction in frame time is not magic—it is the direct consequence of eliminating the browser runtime, garbage collector, and multi-process IPC from the render loop.
 
 ## Quick setup: open a GPUI window
 

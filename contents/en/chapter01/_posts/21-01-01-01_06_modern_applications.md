@@ -12,7 +12,7 @@ lesson_type: optional
 
 In the first five lectures, you met Cargo, `rustc`, and the module tree on small classroom crates. Step into a 200-dependency production repository and you immediately discover why Rust’s tooling is celebrated across industry: how does `cargo build` fetch metadata in under a second instead of cloning hundreds of megabytes of Git history? How does your IDE highlight a type error in 50 milliseconds while you are mid-sentence? And how does the **exact same Rust library** compile both to a Linux microservice and to a sandboxed WebAssembly module running inside a browser?
 
-This optional bridge connects Chapter 1’s fundamentals to four production realities of 2022–2026: **Cargo’s sparse registry protocol**, **`rust-analyzer`’s incremental query engine**, **WebAssembly (`wasm32`) as a first-class target triple**, and **non-breaking Rust Editions (2021 $$	o$$ 2024)**.
+This optional bridge connects Chapter 1’s fundamentals to four production realities of 2022–2026: **Cargo’s sparse registry protocol**, **`rust-analyzer`’s incremental query engine**, **WebAssembly (`wasm32`) as a first-class target triple**, and **non-breaking Rust Editions (2021 $$\to$$ 2024)**.
 
 ---
 
@@ -20,7 +20,7 @@ This optional bridge connects Chapter 1’s fundamentals to four production real
 
 Every tool you run in Chapter 1 embodies a clean computer-science architecture:
 
-1. **Sparse HTTP Index Protocol (`crates.io`):** Rather than forcing every CI runner to clone the entire historical Git index of all crates, the sparse protocol issues targeted HTTP GET requests for *only* the metadata files of crates in your dependency graph—reducing index update complexity from $$O(	ext{entire ecosystem})$$ to $$O(	ext{your dependencies})$$.
+1. **Sparse HTTP Index Protocol (`crates.io`):** Rather than forcing every CI runner to clone the entire historical Git index of all crates, the sparse protocol issues targeted HTTP GET requests for *only* the metadata files of crates in your dependency graph—reducing index update complexity from $$O(\text{entire ecosystem})$$ to $$O(\text{your dependencies})$$.
 2. **Dual-Compiler Latency Budgets (`rustc` vs. `rust-analyzer`):** `rustc` prioritizes sound verification and LLVM optimization on batch builds; `rust-analyzer` uses an incremental, memoized query engine (Salsa) to deliver sub-100 ms IDE diagnostics on half-typed, syntactically broken files.
 3. **Target Triples & Sandboxed WebAssembly (`wasm32`):** Because Rust decouples its language front-end from LLVM code generation, WebAssembly is simply another compilation target (`wasm32-unknown-unknown` or `wasm32-wasip2`)—letting pure Rust business logic run natively on servers and safely inside browsers or edge runtimes.
 4. **Cross-Edition Interoperability:** Crates written in Rust 2015, 2018, 2021, and 2024 compile to the same intermediate representation and link seamlessly inside one binary, preventing ecosystem splits.

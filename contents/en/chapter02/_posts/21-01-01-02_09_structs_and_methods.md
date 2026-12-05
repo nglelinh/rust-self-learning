@@ -234,7 +234,7 @@ fn main() {
 | :--- | :--- | :--- | :--- |
 | `Port::new(8080)` | Associated fn (no `self`) | Validates `8080 != 0`, returns `Ok(Port(8080))` | Creates `p` |
 | `p.number()` | `&self` | Temporary shared borrow | **Yes** |
-| `p.bump()` | `&mut self` | Temporary exclusive borrow; `8080` $$	o$$ `8081` | **Yes** |
+| `p.bump()` | `&mut self` | Temporary exclusive borrow; `8080` $$\to$$ `8081` | **Yes** |
 | `p.into_u16()` | `self` (by value) | Moves `p` into method and consumes it | **No** (if `Port` is not `Copy`) |
 
 ### Explanation: Four Rules for Designing Idiomatic Rust Structs

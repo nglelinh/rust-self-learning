@@ -21,7 +21,7 @@ This opening lecture builds your mental model of the Rust toolchain: how `rustup
 For a university graduate coming from C/C++, Java, or Python, Rust’s tooling is easiest to understand as four cleanly separated engineering layers:
 
 1. **Toolchain Multiplexing (`rustup`):** Manages multiple compiler channels (`stable`, `beta`, `nightly`) and cross-compilation target triples (such as `x86_64-unknown-linux-gnu` or `wasm32-unknown-unknown`) side by side without polluting system directories.
-2. **Ahead-of-Time Compilation Pipeline (`rustc` + LLVM):** Lowers source code through AST $$	o$$ HIR $$	o$$ MIR (where the **borrow checker** proves memory safety) $$	o$$ LLVM IR $$	o$$ native machine code with zero runtime garbage collector.
+2. **Ahead-of-Time Compilation Pipeline (`rustc` + LLVM):** Lowers source code through AST $$\to$$ HIR $$\to$$ MIR (where the **borrow checker** proves memory safety) $$\to$$ LLVM IR $$\to$$ native machine code with zero runtime garbage collector.
 3. **Deterministic Build & Dependency Graph (`cargo`):** Resolves Semantic Versioning constraints from `Cargo.toml` and pins exact versions plus cryptographic checksums in `Cargo.lock`, guaranteeing bit-reproducible dependency trees across teams and CI runners.
 4. **Static Analysis & Formatting (`clippy`, `rustfmt`, `rust-analyzer`):** Automates code style and catches subtle performance bugs (like needless heap allocations) before code review even begins.
 

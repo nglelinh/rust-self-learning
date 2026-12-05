@@ -89,7 +89,7 @@ WASI 0.2 (25 January 2024) gives clocks, random, filesystem, sockets, CLI, HTTP 
 
 ### Explanation: Comparing a Static `heapless::Vec<u8, 64>` Budget vs. Heap `Vec<u8>` Under Hard Real-Time Constraints
 
-Why do automotive and aerospace Rust teams ban `alloc::vec::Vec` in flight-control loops and reach for `heapless::Vec<T, N>` instead? Let us compare their exact memory layout, worst-case latency, and failure modes on a real sensor telemetry packet (`64` bytes max, running on a $100\text{ MHz}$ MCU with a strict $100\,\mu\text{s}$ control-loop deadline).
+Why do automotive and aerospace Rust teams ban `alloc::vec::Vec` in flight-control loops and reach for `heapless::Vec<T, N>` instead? Let us compare their exact memory layout, worst-case latency, and failure modes on a real sensor telemetry packet (`64` bytes max, running on a $$100\text{ MHz}$$ MCU with a strict $$100\,\mu\text{s}$$ control-loop deadline).
 
 #### Step 1: Exact Static Memory Footprint (`heapless::Vec<u8, 64>`)
 
@@ -112,14 +112,14 @@ On a 32-bit ARM Cortex-M microcontroller (`usize = 4` bytes, alignment 4):
 | Metric | `alloc::vec::Vec<u8>` (Heap) | `heapless::Vec<u8, 64>` (Static Inline) |
 | :--- | :--- | :--- |
 | **Memory location** | 12 B header on stack + dynamic heap chunk | 68 B inline (stack or static BSS) |
-| **Push bytes `1..64`** | Reallocates at capacities `0→4→8→16→32→64` (**6 allocator calls + `memcpy`s**) | **0 allocator calls**; 1 bounds check + 1 byte store ($\approx 5$ CPU cycles = **$50\text{ ns}$**) |
-| **Push byte `65` (overflow)** | Allocates 128 B; if heap is fragmented/full → **aborts/panics**! | Returns **`Err(byte)`** cleanly in $50\text{ ns}$ — firmware logs & drops frame safely! |
-| **WCET (Worst-Case Time)** | Unbounded (depends on heap fragmentation & lock contention) | Strictly bounded: **$O(1)$, deterministic to the clock cycle** |
+| **Push bytes `1..64`** | Reallocates at capacities `0→4→8→16→32→64` (**6 allocator calls + `memcpy`s**) | **0 allocator calls**; 1 bounds check + 1 byte store ($$\approx 5$$ CPU cycles = **$$50\text{ ns}$$**) |
+| **Push byte `65` (overflow)** | Allocates 128 B; if heap is fragmented/full → **aborts/panics**! | Returns **`Err(byte)`** cleanly in $$50\text{ ns}$$ — firmware logs & drops frame safely! |
+| **WCET (Worst-Case Time)** | Unbounded (depends on heap fragmentation & lock contention) | Strictly bounded: **$$O(1)$$, deterministic to the clock cycle** |
 
 #### Step 3: Checking the Control-Loop Timing Budget
 
-With a $100\,\mu\text{s}$ control-loop deadline on a $100\text{ MHz}$ MCU ($10\text{ ns}$/cycle):
-- Filling all 64 bytes into `heapless::Vec<u8, 64>` takes at most $64 \times 50\text{ ns} = \mathbf{3.2\,\mu\text{s}}$ ($3.2\%$ of the deadline)—provably impossible to stall, fragment, or panic!
+With a $$100\,\mu\text{s}$$ control-loop deadline on a $$100\text{ MHz}$$ MCU ($$10\text{ ns}$$/cycle):
+- Filling all 64 bytes into `heapless::Vec<u8, 64>` takes at most $$64 \times 50\text{ ns} = \mathbf{3.2\,\mu\text{s}}$$ ($$3.2\%$$ of the deadline)—provably impossible to stall, fragment, or panic!
 - That compile-time determinism—combining Rust's type-checked `Result` error handling with zero-heap inline memory—is why Rust is winning safety-critical systems once reserved exclusively for MISRA C.
 
 ## Code Walkthroughs

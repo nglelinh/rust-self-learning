@@ -252,7 +252,7 @@ fn main() {
 
 | Bước | Tên biến đang nhìn thấy | Kiểu dữ liệu | Hành động trên bộ nhớ Stack |
 | :--- | :--- | :--- | :--- |
-| Dòng 2–3 | `count` (`mut`) | `i32` (cố định) | Ghi đè tại chỗ vào cùng ô nhớ 4 byte (`10` $$	o$$ `15`) |
+| Dòng 2–3 | `count` (`mut`) | `i32` (cố định) | Ghi đè tại chỗ vào cùng ô nhớ 4 byte (`10` $$\to$$ `15`) |
 | Dòng 5 | `raw` (lần 1) | `&str` | Cấp phát binding mới trỏ chuỗi `"  42  "` |
 | Dòng 6 | `raw` (lần 2) | `&str` | Tạo binding mới bất biến trỏ lát cắt `"42"` |
 | Dòng 7 | `raw` (lần 3) | `i32` | Tạo binding mới 4 byte chứa số `42`; tên cũ bị che khuất |

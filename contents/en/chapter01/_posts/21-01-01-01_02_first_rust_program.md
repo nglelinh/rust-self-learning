@@ -252,7 +252,7 @@ fn main() {
 
 | Step | Visible Name | Static Type | Stack Memory Action |
 | :--- | :--- | :--- | :--- |
-| Lines 2–3 | `count` (`mut`) | `i32` (locked) | Mutates the exact same 4-byte stack slot (`10` $$	o$$ `15`) |
+| Lines 2–3 | `count` (`mut`) | `i32` (locked) | Mutates the exact same 4-byte stack slot (`10` $$\to$$ `15`) |
 | Line 5 | `raw` (1st) | `&str` | Creates immutable fat pointer `(ptr, 6)` |
 | Line 6 | `raw` (2nd) | `&str` | Creates a **new** immutable binding `(ptr', 2)` hiding the old one |
 | Line 7 | `raw` (3rd) | `i32` | Creates a **new** 4-byte integer binding `42`—type changed cleanly |

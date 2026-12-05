@@ -12,7 +12,7 @@ lesson_type: optional
 
 Ở năm bài trước, bạn đã làm quen với Cargo, `rustc` và cây module ở quy mô bài tập cá nhân. Nhưng khi bước vào một kho mã nguồn sản xuất hàng trăm nghìn dòng với 200 thư viện phụ thuộc, chuỗi công cụ Rust bộc lộ những thiết kế kỹ thuật đáng nể: làm sao `cargo build` tải thông tin gói trong chưa đầy 1 giây thay vì clone hàng trăm megabyte lịch sử Git? Làm sao IDE báo lỗi kiểu trong 50 mili-giây khi bạn đang gõ? Và làm sao **cùng một hàm Rust** vừa biên dịch thành dịch vụ máy chủ Linux, vừa chạy ngay trong trình duyệt qua WebAssembly (WASM)?
 
-Bài đọc mở rộng này kết nối toàn bộ nền tảng Chương 01 với bốn trụ cột sản xuất giai đoạn 2022–2026: **giao thức sparse index**, **kiến trúc `rust-analyzer`**, **đích biên dịch WebAssembly (`wasm32`)**, và **kỷ luật nâng cấp Rust Edition (2021 $$	o$$ 2024)**.
+Bài đọc mở rộng này kết nối toàn bộ nền tảng Chương 01 với bốn trụ cột sản xuất giai đoạn 2022–2026: **giao thức sparse index**, **kiến trúc `rust-analyzer`**, **đích biên dịch WebAssembly (`wasm32`)**, và **kỷ luật nâng cấp Rust Edition (2021 $$\to$$ 2024)**.
 
 ---
 
@@ -257,7 +257,7 @@ legacy_math = "1.2"         # Crate này khai báo edition = "2021" -> VẪN LI�
 
 ### Giải thích: Bốn bài học kỹ thuật hệ thống rút ra từ chuỗi công cụ Rust
 
-1. **Thiết kế giao thức dữ liệu quyết định tốc độ hạ tầng:** Chuyển từ Git index sang Sparse HTTP index là ví dụ kinh điển cho thấy thay đổi cấu trúc truy cập ($$O(	ext{toàn bộ hệ sinh thái}) 	o O(	ext{số gói phụ thuộc})$$) quan trọng hơn mọi tối ưu vi mô.
+1. **Thiết kế giao thức dữ liệu quyết định tốc độ hạ tầng:** Chuyển từ Git index sang Sparse HTTP index là ví dụ kinh điển cho thấy thay đổi cấu trúc truy cập ($$O(\text{toàn bộ hệ sinh thái}) \to O(\text{số gói phụ thuộc})$$) quan trọng hơn mọi tối ưu vi mô.
 2. **Đừng kỳ vọng IDE (`rust-analyzer`) thay thế hoàn toàn `cargo check`:** Do phải ưu tiên độ trễ thấp lúc gõ, đôi khi `rust-analyzer` bỏ qua một số kiểm tra borrow checker sâu — luôn chốt bằng `cargo check` / `cargo test` trên CI.
 3. **Tách lõi logic thuần (`no_std` / không phụ thuộc OS) khỏi lớp I/O:** Nếu lõi thuật toán trong `src/lib.rs` chỉ dùng kiểu chuẩn không gọi tệp/mạng trực tiếp, bạn có thể biên dịch nó sang WASM chạy trên trình duyệt chỉ bằng một dòng lệnh!
 4. **Nâng cấp Edition theo từng crate với `cargo fix --edition`:** Vì các Edition tương thích nhị phân với nhau, một tổ chức lớn có thể nâng cấp từng thư viện một theo lộ trình an toàn mà không bao giờ phải "đóng băng cả công ty" để viết lại mã.

@@ -529,8 +529,8 @@ Suppose we bridge the two runtimes with two bounded channels:
 
 #### Hand-Checking Backpressure Memory Bounds
 
-Why pick `bounded(256)` instead of `unbounded()` for `evt_tx`? Suppose each `NetEvent::MessageReceived` averages $1\text{ KB}$ of heap text:
-- **Maximum queued memory**: $256 \times 1\text{ KB} = 256\text{ KB}$—strictly bounded even under a hostile burst of $100{,}000\text{ msgs/sec}$.
+Why pick `bounded(256)` instead of `unbounded()` for `evt_tx`? Suppose each `NetEvent::MessageReceived` averages $$1\text{ KB}$$ of heap text:
+- **Maximum queued memory**: $$256 \times 1\text{ KB} = 256\text{ KB}$$—strictly bounded even under a hostile burst of $$100{,}000\text{ msgs/sec}$$.
 - Once slot `256` fills, `evt_tx.send(event).await` suspends the Tokio reader task, which lets the OS TCP receive window fill and automatically signals the remote server via TCP flow control to slow down—preventing OOM crashes with zero extra code.
 
 ## Putting it all together: the minimal chat app skeleton

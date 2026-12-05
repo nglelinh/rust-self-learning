@@ -265,7 +265,7 @@ Suppose the kernel returns `wstatus = 0x0200` (decimal `512`):
 #### Worked Example 2: Child Is Killed by `SIGKILL` (Signal 9)
 
 Suppose the kernel returns `wstatus = 0x0009` (decimal `9`):
-1. Check low 7 bits: `0x0009 & 0x007F = 9` ($\neq 0$) → **Terminated by signal** (`WIFSIGNALED = true`).
+1. Check low 7 bits: `0x0009 & 0x007F = 9` ($$\neq 0$$) → **Terminated by signal** (`WIFSIGNALED = true`).
 2. Check bit 7 (core dump): `0x0009 & 0x0080 = 0` → No core dump.
 3. In Rust: `status.code()` returns **`None`** (not `Some(9)`!), `status.signal()` returns **`Some(9)`**, and a shell reports `$? = 128 + 9 = 137` (the famous "exit code 137" you see in Docker/Kubernetes when the OOM killer sends `SIGKILL`!).
 
@@ -273,9 +273,9 @@ Suppose the kernel returns `wstatus = 0x0009` (decimal `9`):
 
 | Time | Parent (`PID 4100`) Action | Kernel Process Table Entry for Child (`PID 4101`) |
 | :---: | :--- | :--- |
-| $t_0$ | `let mut c = Command::new("sleep").arg("1").spawn()?;` | `PID 4101`, `PPID 4100`, state = **`R`/`S` (Running/Sleeping)** |
-| $t_1$ | Child finishes after 1 s; parent has **not** called `c.wait()` yet | `PID 4101`, state = **`Z` (Zombie)** — RAM freed, PCB holds `wstatus = 0x0000` |
-| $t_2$ | Parent calls `let st = c.wait()?;` (`waitpid(4101)`) | Entry `PID 4101` is **reaped & deleted**; parent receives `Ok(ExitStatus(0))` |
+| $$t_0$$ | `let mut c = Command::new("sleep").arg("1").spawn()?;` | `PID 4101`, `PPID 4100`, state = **`R`/`S` (Running/Sleeping)** |
+| $$t_1$$ | Child finishes after 1 s; parent has **not** called `c.wait()` yet | `PID 4101`, state = **`Z` (Zombie)** — RAM freed, PCB holds `wstatus = 0x0000` |
+| $$t_2$$ | Parent calls `let st = c.wait()?;` (`waitpid(4101)`) | Entry `PID 4101` is **reaped & deleted**; parent receives `Ok(ExitStatus(0))` |
 
 If a long-running Rust daemon spawns thousands of short-lived children and forgets to call `.wait()` (or `.status()` / `.output()`), those zombie PCBs pile up until the OS exhausts its PID limit!
 

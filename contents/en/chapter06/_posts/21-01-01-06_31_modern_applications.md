@@ -12,7 +12,7 @@ lesson_type: optional
 
 Chapter 6 introduced the sharpest power tools in the Rust toolbox: declarative and procedural macros, raw pointers inside `unsafe`, Foreign Function Interface boundaries, and property-based testing. In toy exercises, those features can feel abstract—almost like escape hatches you hope never to touch.
 
-In production Rust infrastructure, those "escape hatches" *are* the product. From `serde` and `sqlx` generating zero-cost parsers at compile time, to `PyO3` accelerating Python data pipelines by $10\times$–$100\times$, to `Miri` catching subtle aliasing violations before they ever reach a CPU, this lesson shows how modern teams wield Chapter 6 primitives safely at scale.
+In production Rust infrastructure, those "escape hatches" *are* the product. From `serde` and `sqlx` generating zero-cost parsers at compile time, to `PyO3` accelerating Python data pipelines by $$10\times$$–$$100\times$$, to `Miri` catching subtle aliasing violations before they ever reach a CPU, this lesson shows how modern teams wield Chapter 6 primitives safely at scale.
 
 ## Key ideas: Where Macros, `unsafe`, and Formal Checking Meet in Industry
 

@@ -23,7 +23,7 @@ Four systems-level guarantees underpin every arithmetic expression in Rust:
 1. **Fixed Bit Widths & Architecture-Sized Indices:** An `i32` is *always* 32 bits (4 bytes) on every CPU; `usize` and `isize` match pointer width (8 bytes on 64-bit machines) and are required for indexing slices and vectors.
 2. **No Implicit Numeric Widening or Narrowing:** Adding an `i32` and an `i64`—or an `i32` and an `f64`—is a compile-time error until you convert explicitly, preventing accidental precision loss or sign bugs.
 3. **Explicit Overflow Policies:** Debug builds panic on overflow while release builds wrap in two’s complement. Whenever overflow is possible in domain logic, Rust provides three explicit method families: `checked_*` (returns `Option`), `saturating_*` (clamps to min/max), and `wrapping_*` (modular arithmetic $$\bmod 2^N$$).
-4. **Lossless (`From`/`Into`) vs. Fallible (`TryFrom`) vs. Truncating (`as`):** Prefer `From` when widening safely (`u8` $$	o$$ `u32`), `TryFrom` when narrowing (`i64` $$	o$$ `u8`), and reserve `as` only when bit-truncation is explicitly intended.
+4. **Lossless (`From`/`Into`) vs. Fallible (`TryFrom`) vs. Truncating (`as`):** Prefer `From` when widening safely (`u8` $$\to$$ `u32`), `TryFrom` when narrowing (`i64` $$\to$$ `u8`), and reserve `as` only when bit-truncation is explicitly intended.
 
 ---
 

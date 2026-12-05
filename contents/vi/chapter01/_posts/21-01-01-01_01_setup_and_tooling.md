@@ -21,7 +21,7 @@ Bài học này đặt nền móng cho toàn bộ chuỗi công cụ Rust: phân
 Để làm chủ môi trường phát triển Rust ở tầm kỹ sư hệ thống, hãy hình dung bốn lớp công cụ xếp chồng lên nhau:
 
 1. **Quản lý chuỗi công cụ (`rustup`):** Cho phép cài song song nhiều phiên bản trình biên dịch (`stable`, `beta`, `nightly`) và nhiều kiến trúc đích (*target triples* như `x86_64-unknown-linux-gnu`, `wasm32-unknown-unknown`) mà không xung đột hệ thống.
-2. **Trình biên dịch lõi (`rustc` + LLVM):** Biến mã nguồn Rust qua nhiều tầng trung gian (AST $$	o$$ HIR $$	o$$ MIR để kiểm tra borrow checker $$	o$$ LLVM IR) thành mã máy bản địa (native binary) chạy trực tiếp trên CPU không cần máy ảo.
+2. **Trình biên dịch lõi (`rustc` + LLVM):** Biến mã nguồn Rust qua nhiều tầng trung gian (AST $$\to$$ HIR $$\to$$ MIR để kiểm tra borrow checker $$\to$$ LLVM IR) thành mã máy bản địa (native binary) chạy trực tiếp trên CPU không cần máy ảo.
 3. **Trình quản lý gói & bản dựng (`cargo`):** Tự động giải bài toán đồ thị phụ thuộc (Semantic Versioning), ghi vết phiên bản chính xác trong `Cargo.lock` để bản dựng trên máy đồng nghiệp và trên CI/CD giống hệt từng byte.
 4. **Kiểm tra tĩnh & Định dạng (`clippy`, `rustfmt`, `rust-analyzer`):** Chuẩn hóa phong cách mã nguồn và bắt sớm hàng trăm lỗi tiềm ẩn về hiệu năng lẫn logic ngay khi bạn đang gõ phím.
 

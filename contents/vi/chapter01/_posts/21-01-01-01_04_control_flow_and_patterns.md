@@ -318,8 +318,7 @@ Truy vết 3 đầu vào cụ thể đi qua các nhánh theo đúng thứ tự t
 | :--- | :--- | :--- | :--- | :--- |
 | `(0, Some(10))` | Khớp `x=0, y=10`, guard `0+10==10` **Đúng** | (không xét nữa) | (không xét nữa) | `"tổng bằng 10"` |
 | `(0, Some(3))` | Khớp mẫu nhưng guard `0+3==10` **Sai** | Khớp `0` và `Some(3)` **Đúng** | (không xét nữa) | `"x bằng 0"` |
-| `(-4, None)` | Sai (vì `None` $$
-eq$$ `Some`) | Sai | Khớp `x=-4 < 0` **Đúng** | `"âm và thiếu y"` |
+| `(-4, None)` | Sai (vì `None` $$\neq$$ `Some`) | Sai | Khớp `x=-4 < 0` **Đúng** | `"âm và thiếu y"` |
 
 *Lưu ý quan trọng về dấu chấm phẩy:* Nếu ở dòng cuối của hàm bạn vô tình thêm `;` sau dấu `}` của `match`, biểu thức `match` biến thành **câu lệnh (statement)** có kiểu unit `()` — lập tức gây lỗi biên dịch vì không khớp kiểu trả về `&'static str`!
 

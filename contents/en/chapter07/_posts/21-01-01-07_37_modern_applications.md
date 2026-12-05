@@ -82,17 +82,17 @@ Tauri’s marketing (and a lot of 2024 blog posts) is installer size. Zed’s ma
 
 ### Explanation: Sizing a GPU Glyph Atlas and Instanced Draw Buffer for a 10,000-Character Screen
 
-Why can a GPU-accelerated Rust editor or terminal (like Zed or Alacritty) redraw an entire 4K screen full of syntax-highlighted code in under $1\text{ ms}$? Let us compute the exact GPU memory footprint and PCIe/memory bandwidth by hand.
+Why can a GPU-accelerated Rust editor or terminal (like Zed or Alacritty) redraw an entire 4K screen full of syntax-highlighted code in under $$1\text{ ms}$$? Let us compute the exact GPU memory footprint and PCIe/memory bandwidth by hand.
 
-Suppose a developer opens a 4K monitor showing **100 lines $\times$ 100 columns = $10{,}000$ visible characters** of Rust code.
+Suppose a developer opens a 4K monitor showing **100 lines $$\times$$ 100 columns = $10{,}000$ visible characters** of Rust code.
 
 #### Step 1: Computing the Glyph Atlas Texture Footprint
 
-In typical source code, even across bold/italic/regular styles, how many *distinct* glyphs actually appear on screen? Roughly $256$ unique ASCII + punctuation + box-drawing glyphs (or up to $\sim 1{,}000$ with Unicode/CJK).
-- Suppose each rasterized glyph cell at $2\times$ Retina resolution fits in a $32 \times 48\text{ px}$ tile.
+In typical source code, even across bold/italic/regular styles, how many *distinct* glyphs actually appear on screen? Roughly $256$ unique ASCII + punctuation + box-drawing glyphs (or up to $$\sim 1{,}000$$ with Unicode/CJK).
+- Suppose each rasterized glyph cell at $$2\times$$ Retina resolution fits in a $$32 \times 48\text{ px}$$ tile.
 - At 4 bytes per pixel (RGBA subpixel antialiasing), one glyph occupies:
   $$32 \times 48 \times 4 = 6{,}144\text{ bytes} \approx 6\text{ KB}.$$
-- Packing $256$ unique glyphs takes only $256 \times 6\text{ KB} = \mathbf{1.5\text{ MB}}$—easily fitting inside a single $1024 \times 1024$ RGBA GPU texture ($1024 \times 1024 \times 4 = \mathbf{4.0\text{ MB}}$), uploaded **once** and reused across thousands of frames!
+- Packing $256$ unique glyphs takes only $$256 \times 6\text{ KB} = \mathbf{1.5\text{ MB}}$$—easily fitting inside a single $$1024 \times 1024$$ RGBA GPU texture ($$1024 \times 1024 \times 4 = \mathbf{4.0\text{ MB}}$$), uploaded **once** and reused across thousands of frames!
 
 #### Step 2: Computing Per-Frame Instanced Quad Data (10,000 Characters)
 
@@ -113,14 +113,14 @@ $$\text{Per-frame upload} = 10{,}000 \times 36\text{ bytes} = 360{,}000\text{ by
 
 #### Step 3: Comparing Against CPU Full-Framebuffer Pixel Upload
 
-Compare transferring $352\text{ KB}$ of instanced glyph descriptors vs. rasterizing a 4K ($3840 \times 2160$) RGBA framebuffer on the CPU and uploading it every frame:
+Compare transferring $$352\text{ KB}$$ of instanced glyph descriptors vs. rasterizing a 4K ($$3840 \times 2160$$) RGBA framebuffer on the CPU and uploading it every frame:
 
 | Approach | Bytes Uploaded per Frame | Draw Calls | Memory Bandwidth at 120 FPS |
 | :--- | :---: | :---: | :---: |
-| **CPU Full-Screen Raster** | $3840 \times 2160 \times 4 = \mathbf{33.18\text{ MB}}$ | 1 blit | $\mathbf{3.98\text{ GB/s}}$ (plus heavy CPU raster loop) |
-| **GPU Glyph Atlas + Instancing** | $\mathbf{0.35\text{ MB}}$ ($94\times$ smaller!) | **1 instanced call** | $\mathbf{42.2\text{ MB/s}}$ (GPU draws all 10k quads in $< 0.2\text{ ms}$) |
+| **CPU Full-Screen Raster** | $$3840 \times 2160 \times 4 = \mathbf{33.18\text{ MB}}$$ | 1 blit | $$\mathbf{3.98\text{ GB/s}}$$ (plus heavy CPU raster loop) |
+| **GPU Glyph Atlas + Instancing** | $$\mathbf{0.35\text{ MB}}$$ ($$94\times$$ smaller!) | **1 instanced call** | $$\mathbf{42.2\text{ MB/s}}$$ (GPU draws all 10k quads in $$< 0.2\text{ ms}$$) |
 
-That $94\times$ reduction in per-frame data transfer explains why GPU-native Rust apps stay cool, quiet, and locked at 120 FPS even on battery power.
+That $$94\times$$ reduction in per-frame data transfer explains why GPU-native Rust apps stay cool, quiet, and locked at 120 FPS even on battery power.
 
 ## Code Walkthroughs
 

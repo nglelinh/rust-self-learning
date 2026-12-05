@@ -19,10 +19,10 @@ In this lesson, we pull back the curtain beneath `Box<T>` and `Vec<T>`—explori
 Memory management in a systems language spans four stacked layers—from CPU hardware all the way up to Rust's `GlobalAlloc` trait:
 
 1. **Virtual Memory, Page Tables & the TLB**:
-   Every process believes it owns a contiguous 48-bit virtual address space ($256\text{ TB}$ on x86-64). The CPU's **Memory Management Unit (MMU)** splits each virtual address into fixed $4\text{ KB}$ ($4096$-byte) **pages** and walks a 4-level radix tree (page tables) to translate a virtual page number into a physical DRAM frame. Recent translations are cached in the **TLB (Translation Lookaside Buffer)** so hits take $< 1\text{ ns}$ instead of four DRAM reads.
+   Every process believes it owns a contiguous 48-bit virtual address space ($$256\text{ TB}$$ on x86-64). The CPU's **Memory Management Unit (MMU)** splits each virtual address into fixed $$4\text{ KB}$$ ($4096$-byte) **pages** and walks a 4-level radix tree (page tables) to translate a virtual page number into a physical DRAM frame. Recent translations are cached in the **TLB (Translation Lookaside Buffer)** so hits take $$< 1\text{ ns}$$ instead of four DRAM reads.
 
 2. **OS Page Allocation (`mmap` / `brk`) & Demand Paging**:
-   The kernel does not hand out 16-byte chunks. It hands out whole $4\text{ KB}$ pages (via `mmap` or `brk`)—and thanks to **demand paging**, a newly mapped 100 MB buffer consumes **0 bytes of physical RAM** until your code actually touches a page, triggering a minor page fault that zeroes and maps a physical frame on the fly.
+   The kernel does not hand out 16-byte chunks. It hands out whole $$4\text{ KB}$$ pages (via `mmap` or `brk`)—and thanks to **demand paging**, a newly mapped 100 MB buffer consumes **0 bytes of physical RAM** until your code actually touches a page, triggering a minor page fault that zeroes and maps a physical frame on the fly.
 
 3. **User-Space Allocators (`GlobalAlloc`) & Alignment**:
    Asking the kernel for pages on every `String::push` would be far too slow. A user-space **allocator** requests large arenas from the OS, then subdivides them into size classes (e.g., 16 B, 32 B, 64 B, ..., 4 KB) with per-thread caches to avoid lock contention. Rust lets you swap the default system allocator for `jemalloc`, `mimalloc`, or a custom bump/arena allocator via `#[global_allocator]`.
@@ -282,7 +282,7 @@ Let us trace two concrete calculations by hand: how the CPU hardware splits a Ru
 
 #### Part 1: Splitting a 48-Bit Virtual Address (`9 + 9 + 9 + 9 + 12` Bits)
 
-On x86-64 (4-level paging with $4\text{ KB} = 2^{12}$ byte pages), the lower 48 bits of any virtual pointer `va` are sliced into five fields:
+On x86-64 (4-level paging with $$4\text{ KB} = 2^{12}$$ byte pages), the lower 48 bits of any virtual pointer `va` are sliced into five fields:
 
 ```text
 Bits:  [47..39]   [38..30]   [29..21]   [20..12]   [11..0]

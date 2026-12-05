@@ -10,7 +10,7 @@ categories:
 lesson_type: required
 ---
 
-After learning `Result<T, E>`, many Rust learners swing too far in one direction—either sprinkling `.unwrap()` everywhere (turning user typos into crashes) or wrapping even impossible internal bugs in awkward `Result` chains. The secret to idiomatic Rust error handling is knowing the crisp boundary between two worlds: **expected external failures** (bad user input, missing files, dropped sockets $$	o$$ `Result`) versus **broken programmer invariants** (bugs that should never happen if your code is correct $$	o$$ `panic!` / `assert!`).
+After learning `Result<T, E>`, many Rust learners swing too far in one direction—either sprinkling `.unwrap()` everywhere (turning user typos into crashes) or wrapping even impossible internal bugs in awkward `Result` chains. The secret to idiomatic Rust error handling is knowing the crisp boundary between two worlds: **expected external failures** (bad user input, missing files, dropped sockets $$\to$$ `Result`) versus **broken programmer invariants** (bugs that should never happen if your code is correct $$\to$$ `panic!` / `assert!`).
 
 This lecture sharpens that exact engineering judgment: when `unwrap()` is a liability, how `expect("why this holds")` documents invariants, and how `assert!` differs from `debug_assert!` in `--release` builds.
 
